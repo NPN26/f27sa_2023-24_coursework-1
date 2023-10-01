@@ -46,7 +46,12 @@ public class TruckLoader {
 			}
 		}
 		
-		
+		else if(menu.equals("b")) {
+			System.out.println("Enter Customer Name: ");
+			String customerName = input.next();
+			
+			
+		}
 	}
 
 }
