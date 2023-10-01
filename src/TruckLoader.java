@@ -14,7 +14,7 @@ public class TruckLoader {
 		for (int i = 0; i<totalBox ; i++) {
 			
 			System.out.print("\nEnter the customer name for box " + (i+1) + ": ");
-			customerArray[i] = input.next();
+			customerArray[i] = input.next().toLowerCase();
 			
 			System.out.print("Enter the weight of box " + (i+1) + ": ");
 			weightArray[i] = input.nextDouble();
@@ -32,26 +32,58 @@ public class TruckLoader {
 		System.out.println("Would you like to :"
 				+ "\n	(a)List all the entries in the database"
 				+ "\n	(b)Search box by customer name"
-				+ "\n	(c)List boxes with dangerous good"
+				+ "\n	(c)List boxes by dangerous good"
 				+ "\n	(d)quit");
 		String menu = input.next().toLowerCase();
-		
-		if(menu.equals("a")) {
+		while(true) {
 			
-			for (int i = 0;i<totalBox ; i++) {
-				System.out.println("Box " + (i+1) 
-						+ "\nCustomer Name  : " + customerArray[i]
-						+ "\nBox Weight (kg): " + weightArray[i] 
-						+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+			if(menu.equals("a")) {
+				
+				for (int i = 0;i<totalBox ; i++) {
+					System.out.println("Box " + (i+1) 
+							+ "\nCustomer Name  : " + customerArray[i]
+							+ "\nBox Weight (kg): " + weightArray[i] 
+							+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+				}
 			}
-		}
-		
-		else if(menu.equals("b")) {
-			System.out.println("Enter Customer Name: ");
-			String customerName = input.next();
 			
+			else if(menu.equals("b")) {
+				System.out.println("Enter Customer Name: ");
+				String customerName = input.next().toLowerCase();
+				
+				for (int i =0; i<customerArray.length ; i++) {
+					
+					if (customerArray[i].equals(customerName))
+						System.out.println("Box " + (i+1) 
+								+ "\nCustomer Name  : " + customerArray[i]
+								+ "\nBox Weight (kg): " + weightArray[i] 
+								+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+				}
+					
+			}
 			
+			else if(menu.equals("c")) {
+				System.out.println("Enter (d) for dangerous boxes search or (s) for non Dangerous boxes search");
+				String hazardSearch = input.next().toLowerCase();
+				
+				for (int i =0; i<dangerousArray.length ; i++) {
+					
+					if (dangerousArray[i]== true || hazardSearch.equals("d")) {
+						System.out.println("Box " + (i+1) 
+								+ "\nCustomer Name  : " + customerArray[i]
+								+ "\nBox Weight (kg): " + weightArray[i] 
+								+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+					}	
+					else if (dangerousArray[i]== false || hazardSearch.equals("s")) {
+						System.out.println("Box " + (i+1) 
+								+ "\nCustomer Name  : " + customerArray[i]
+								+ "\nBox Weight (kg): " + weightArray[i] 
+								+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+					}
+				}	
+			}
+			else 
+				break;
 		}
 	}
-
 }
