@@ -13,10 +13,10 @@ public class TruckLoader {
 		
 		for (int i = 0; i<totalBox ; i++) {
 			
-			System.out.print("Enter the customer name for box " + (i+1) + " : ");
+			System.out.print("\nEnter the customer name for box " + (i+1) + ": ");
 			customerArray[i] = input.next();
 			
-			System.out.print("Enter the weight of box " + (i+1) + " : ");
+			System.out.print("Enter the weight of box " + (i+1) + ": ");
 			weightArray[i] = input.nextDouble();
 			
 			System.out.print("Enter (y) or (n) if box " + (i+1) + " contains dangerous goods: ");
@@ -27,7 +27,24 @@ public class TruckLoader {
 				dangerousArray[i] = false;
 		}
 		
-		System.out.println("Thank you, all info regarding boxes has been entered");
+		System.out.println("Thank you, all info regarding boxes has been entered\n");
+		
+		System.out.println("Would you like to :"
+				+ "\n	(a)List all the entries in the database"
+				+ "\n	(b)Search box by customer name"
+				+ "\n	(c)List boxes with dangerous good"
+				+ "\n	(d)quit");
+		String menu = input.next().toLowerCase();
+		
+		if(menu.equals("a")) {
+			
+			for (int i = 0;i<totalBox ; i++) {
+				System.out.println("Box " + (i+1) 
+						+ "\nCustomer Name  : " + customerArray[i]
+						+ "\nBox Weight (kg): " + weightArray[i] 
+						+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+			}
+		}
 		
 		
 	}
