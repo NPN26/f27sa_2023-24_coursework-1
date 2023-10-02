@@ -3,9 +3,9 @@ public class TruckLoader {
 
 	public static void main(String[] args) {
 		//introduction
-		System.out.println(" 							 ----------------------------------");
-		System.out.println("							| WELCOME TO THE TRUCK LOADER DATA |");
-		System.out.println("					 		 ----------------------------------"+ "\n");
+		System.out.println(" 				   ----------------------------------");
+		System.out.println("				  | WELCOME TO THE TRUCK LOADER DATA |");
+		System.out.println("				   ----------------------------------"+ "\n");
 		System.out.println("The calculator that will help you input box data and request data about boxes under specific conditions");
 		System.out.println("=======================================================================================================\n");
 		
@@ -110,9 +110,10 @@ public class TruckLoader {
 				}	
 			}
 			//Option 4 - Exit
-			else if(menu.equals("d"))
+			else if(menu.equals("d")) {
+				System.out.println("Thank You for using Truck Loader");
 				break;
-			
+			}
 			//For unknown answer
 			else
 				System.out.println("Unknow option, please try again.");
