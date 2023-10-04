@@ -93,7 +93,7 @@ public class TruckLoader {
 				for (int i =0; i<dangerousArray.length ; i++) {
 					
 					//Data for dangerous goods
-					if (dangerousArray[i]== true || hazardSearch.equals("d")) {
+					if (dangerousArray[i]== true && hazardSearch.equals("d")) {
 						System.out.println("/nBox " + (i+1) 
 								+ "\nCustomer Name  : " + customerArray[i]
 								+ "\nBox Weight (kg): " + weightArray[i] 
@@ -101,7 +101,7 @@ public class TruckLoader {
 					}	
 					
 					//Data for non-dangerous goods
-					else if (dangerousArray[i]== false || hazardSearch.equals("s")) {
+					else if (dangerousArray[i]== false && hazardSearch.equals("s")) {
 						System.out.println("Box " + (i+1) 
 								+ "\nCustomer Name  : " + customerArray[i]
 								+ "\nBox Weight (kg): " + weightArray[i] 
