@@ -41,16 +41,17 @@ public class TruckLoader {
 		
 		System.out.println("Thank you, all info regarding boxes has been entered\n");
 		
-		//menu for user to request data
-		System.out.print("Would you like to :"
-				+ "\n	(a)List all the entries in the database"
-				+ "\n	(b)Search box by customer name"
-				+ "\n	(c)List boxes by dangerous good"
-				+ "\n	(d)quit");
 		
-		//Input for menu
-		String menu = input.next().toLowerCase();
 		while(true) {
+			//menu for user to request data
+			System.out.print("Would you like to :"
+					+ "\n	(a)List all the entries in the database"
+					+ "\n	(b)Search box by customer name"
+					+ "\n	(c)List boxes by dangerous good"
+					+ "\n	(q)quit\n");
+		
+			//Input for menu
+			String menu = input.next().toLowerCase();
 			
 			//Option 1 - list all data
 			if(menu.equals("a")) {
@@ -86,7 +87,7 @@ public class TruckLoader {
 			else if(menu.equals("c")) {
 				
 				//dangerous goods input
-				System.out.print("Enter (d) for dangerous boxes search or (s) for non Dangerous boxes search");
+				System.out.print("Enter (d) for dangerous boxes search or (s) for non Dangerous boxes search ");
 				String hazardSearch = input.next().toLowerCase();
 				
 				//Output loop
@@ -94,7 +95,7 @@ public class TruckLoader {
 					
 					//Data for dangerous goods
 					if (dangerousArray[i]== true && hazardSearch.equals("d")) {
-						System.out.println("/nBox " + (i+1) 
+						System.out.println("\nBox " + (i+1) 
 								+ "\nCustomer Name  : " + customerArray[i]
 								+ "\nBox Weight (kg): " + weightArray[i] 
 								+ "\nDangerous goods: " + dangerousArray[i] + "\n");
@@ -102,7 +103,7 @@ public class TruckLoader {
 					
 					//Data for non-dangerous goods
 					else if (dangerousArray[i]== false && hazardSearch.equals("s")) {
-						System.out.println("Box " + (i+1) 
+						System.out.println("\nBox " + (i+1) 
 								+ "\nCustomer Name  : " + customerArray[i]
 								+ "\nBox Weight (kg): " + weightArray[i] 
 								+ "\nDangerous goods: " + dangerousArray[i] + "\n");
@@ -110,7 +111,7 @@ public class TruckLoader {
 				}	
 			}
 			//Option 4 - Exit
-			else if(menu.equals("d")) {
+			else if(menu.equals("q")) {
 				System.out.println("Thank You for using Truck Loader");
 				break;
 			}
