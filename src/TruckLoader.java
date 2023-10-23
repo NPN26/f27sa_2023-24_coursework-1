@@ -24,7 +24,7 @@ public class TruckLoader {
 			System.out.print("\nEnter the customer name for box " + (i+1) + ": ");
 			customerNames[i] = input.next().toLowerCase();
 			// Weight input
-			System.out.print("Enter the weight of box " + (i+1) + ": ");
+			System.out.print("Enter the weight of box (kg) " + (i+1) + ": ");
 			weightBoxes[i] = input.nextDouble();
 			// Dangerous good input
 			System.out.print("Enter (y) or (n) if box " + (i+1) + " contains dangerous goods: ");
@@ -53,10 +53,11 @@ public class TruckLoader {
 			// Option 1 - list all data
 			if(menu.equals("a")) {
 				for (int i = 0 ; i<totalBox ; i++) {
+					String goodsType = dangerousArray[i] ? "Dangerous" : "Safe";
 					System.out.println("\nBox " + (i+1) 
 							+ "\nCustomer Name  : " + customerNames[i]
 							+ "\nBox Weight (kg): " + weightBoxes[i] 
-							+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+							+ "\nBox Type: " + goodsType + "\n");
 				}
 			}
 			// Option 2 - Data according to customer name
@@ -66,11 +67,13 @@ public class TruckLoader {
 				String customerName = input.next().toLowerCase();
 				// Output loop
 				for (int i =0 ; i<customerNames.length ; i++) {
-					if (customerNames[i].equals(customerName))
+					if (customerNames[i].equals(customerName)) {
+						String goodsType = dangerousArray[i] ? "Dangerous" : "Safe";
 						System.out.println("\nBox " + (i+1) 
 								+ "\nCustomer Name  : " + customerNames[i]
 								+ "\nBox Weight (kg): " + weightBoxes[i] 
-								+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+								+ "\nBox Type: " + goodsType + "\n");
+					}
 				}	
 			}
 			// Option 3 - Data according to dangerous goods
@@ -85,14 +88,14 @@ public class TruckLoader {
 						System.out.println("\nBox " + (i+1) 
 								+ "\nCustomer Name  : " + customerNames[i]
 								+ "\nBox Weight (kg): " + weightBoxes[i] 
-								+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+								+ "\nBox Type: " + "Dangerous" + "\n");
 					}	
 					// Data for non-dangerous goods
 					else if (dangerousArray[i]== false && hazardSearch.equals("s")) {
 						System.out.println("\nBox " + (i+1) 
 								+ "\nCustomer Name  : " + customerNames[i]
 								+ "\nBox Weight (kg): " + weightBoxes[i] 
-								+ "\nDangerous goods: " + dangerousArray[i] + "\n");
+								+ "\nBox Type: " + "Safe" + "\n");
 					}
 				}	
 			}
